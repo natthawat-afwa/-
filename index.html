@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>อบรมผู้รับเหมาก่อนเข้าทำงาน</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; }
+iframe { max-width: 100%; }
+#timer { font-size: 22px; color: red; margin-top: 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>อบรมความปลอดภัยก่อนเข้าทำงาน</h2>
+<p>กรุณาดูวิดีโอให้ครบ 60 นาที ระบบจะพาไปทำข้อสอบอัตโนมัติ</p>
+
+<iframe width="800" height="450"
+src="https://www.youtube.com/embed/VIDEO_ID?controls=1">
+</iframe>
+
+<p id="timer">เวลาอบรม: 60:00</p>
+
+<script>
+let time = 3600;
+
+let timer = setInterval(() => {
+  let m = Math.floor(time / 60);
+  let s = time % 60;
+  document.getElementById("timer").innerText =
+    `เวลาอบรม: ${m}:${s.toString().padStart(2,'0')}`;
+  time--;
+
+  if (time < 0) {
+    clearInterval(timer);
+    window.location.href = "FORMS_LINK";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
